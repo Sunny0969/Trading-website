@@ -1,0 +1,715 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg-primary: #0b0e14;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #8b949e;
+  --color-accent-coral: #e07a5f;
+  --color-accent-purple: #7c3aed;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-gradient {
+  background: linear-gradient(90deg, #e07a5f 0%, #d946ef 55%, #7c3aed 100%);
+}
+
+.login-gradient {
+  background: linear-gradient(135deg, #e07a5f 0%, #f4845f 100%);
+}
+
+/* Ambient background bubbles */
+.bg-bubbles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.bg-bubble-topleft {
+  top: -18%;
+  left: -12%;
+  width: min(680px, 55vw);
+  height: min(680px, 55vw);
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(120, 45, 65, 0.55) 0%,
+    rgba(80, 35, 75, 0.35) 35%,
+    rgba(60, 25, 55, 0.15) 55%,
+    transparent 72%
+  );
+}
+
+.bg-bubble-center {
+  top: 42%;
+  left: 50%;
+  width: min(920px, 75vw);
+  height: min(520px, 42vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(130px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(180, 75, 70, 0.22) 0%,
+    rgba(140, 55, 85, 0.14) 38%,
+    rgba(90, 35, 60, 0.06) 58%,
+    transparent 75%
+  );
+}
+
+.bg-bubble-bottomright {
+  bottom: -22%;
+  right: -14%;
+  width: min(780px, 62vw);
+  height: min(780px, 62vw);
+  background: radial-gradient(
+    circle at 55% 55%,
+    rgba(230, 95, 75, 0.55) 0%,
+    rgba(190, 65, 90, 0.38) 32%,
+    rgba(130, 45, 85, 0.2) 52%,
+    transparent 72%
+  );
+}
+
+.bg-bubble-wallet-topleft {
+  top: -10%;
+  left: -8%;
+  width: min(420px, 46vw);
+  height: min(420px, 46vw);
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(120, 45, 65, 0.5) 0%,
+    rgba(80, 35, 75, 0.28) 42%,
+    transparent 72%
+  );
+}
+
+.bg-bubble-wallet-center {
+  top: 45%;
+  left: 50%;
+  width: min(520px, 58vw);
+  height: min(320px, 38vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(80px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(180, 75, 70, 0.24) 0%,
+    rgba(140, 55, 85, 0.12) 45%,
+    transparent 75%
+  );
+}
+
+.bg-bubble-wallet-bottomright {
+  bottom: -12%;
+  right: -10%;
+  width: min(440px, 48vw);
+  height: min(440px, 48vw);
+  background: radial-gradient(
+    circle at 55% 55%,
+    rgba(230, 95, 75, 0.48) 0%,
+    rgba(190, 65, 90, 0.26) 40%,
+    transparent 72%
+  );
+}
+
+.bg-bubble-login-center {
+  top: 50%;
+  left: 50%;
+  width: min(600px, 50vw);
+  height: min(400px, 35vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(140px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(100, 80, 180, 0.12) 0%,
+    rgba(80, 60, 140, 0.06) 45%,
+    transparent 70%
+  );
+}
+
+/* Faint horizontal lines — left side only */
+.bg-lines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-line {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(45, 212, 191, 0.12) 0%,
+    rgba(45, 212, 191, 0.06) 35%,
+    rgba(45, 212, 191, 0.02) 60%,
+    transparent 100%
+  );
+}
+
+/* Step indicator active icon gradient */
+.step-icon-active {
+  background: linear-gradient(135deg, #e07a5f 0%, #d946ef 55%, #7c3aed 100%);
+}
+
+/* Forgot password key icon */
+.forgot-key-icon {
+  background: linear-gradient(#12151c, #12151c) padding-box,
+    linear-gradient(135deg, #e07a5f, #d946ef, #7c3aed) border-box;
+  border: 1.5px solid transparent;
+}
+
+/* Dashboard */
+.live-earnings-title {
+  background: linear-gradient(90deg, #ff7b72 0%, #eea7a2 33%, #8033cc 66%, #33ccff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.live-earnings-balance {
+  background: linear-gradient(90deg, #ff8e8e 0%, #f5c4c4 45%, #eaeaea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cycle-colon-first,
+.cycle-colon-second {
+  color: #00c2ff;
+  font-weight: 700;
+}
+
+.start-earning-btn {
+  background: linear-gradient(90deg, #ff7e79 0%, #8a4af3 100%);
+  min-height: 48px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 5px;
+}
+
+.dashboard-card-deposit {
+  background: linear-gradient(
+    90deg,
+    #2ea043 0%,
+    #3fb950 20%,
+    #56d364 35%,
+    #7dd99a 48%,
+    #9aa5b1 68%,
+    #b0b8c1 82%,
+    #c4cad2 100%
+  );
+}
+
+.dashboard-card-invest {
+  background: linear-gradient(
+    90deg,
+    #0ea5b8 0%,
+    #14b8cc 20%,
+    #22d3ee 35%,
+    #5eead4 48%,
+    #94a3b8 68%,
+    #adb5bd 82%,
+    #c4cad2 100%
+  );
+}
+
+.dashboard-card-withdraw {
+  background: linear-gradient(
+    90deg,
+    #e25563 0%,
+    #f06b75 20%,
+    #f88379 35%,
+    #faa89e 48%,
+    #a8aeb8 68%,
+    #b8bec6 82%,
+    #c4cad2 100%
+  );
+}
+
+.dashboard-action-card {
+  min-height: 74px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.dashboard-action-card .dashboard-action-icon {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(2px);
+}
+
+.dashboard-action-card .dashboard-action-title {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.dashboard-action-card .dashboard-action-subtitle {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 768px) {
+  .dashboard-action-card {
+    min-height: 84px;
+  }
+}
+
+/* Gradient bordered icon buttons (copy / share) */
+.gradient-icon-btn {
+  background: linear-gradient(#0b0e14, #0b0e14) padding-box,
+    linear-gradient(225deg, #ff8a71 0%, #ff1493 45%, #9132f0 100%) border-box;
+  border: 1.5px solid transparent;
+}
+
+.quick-access-section {
+  box-shadow: inset 0 0 0 1px rgba(26, 37, 51, 0.6);
+}
+
+.quick-access-item {
+  min-height: 56px;
+}
+
+/* Referrals page */
+.referrals-page {
+  background: linear-gradient(
+    160deg,
+    #0a0c12 0%,
+    #0a0c12 60%,
+    #0d1520 100%
+  );
+}
+
+/* Support page buttons */
+/* Support page */
+.support-card {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #11141b;
+  padding: 20px;
+}
+
+.support-notice-inner {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #0d1117;
+  padding: 12px 20px;
+}
+
+.support-icon-box {
+  display: flex;
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #2a3441;
+  background: #0d1117;
+}
+
+.support-icon-box-green {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.support-icon-box-coral {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.support-icon-box-purple {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.support-icon-box-grey {
+  border-color: rgba(132, 142, 156, 0.45);
+  background: rgba(132, 142, 156, 0.1);
+}
+
+.support-faq-item {
+  border-radius: 10px;
+  border: 1px solid #2a3441;
+  background: #0d1117;
+  padding: 16px;
+}
+
+.support-btn-green {
+  background: #22c55e;
+}
+
+.support-btn-coral {
+  background: #f87171;
+}
+
+.support-btn-cyan {
+  background: #22d3ee;
+}
+
+.support-outline-red {
+  border-color: #f87171;
+  color: #f87171;
+  background: #0d1117;
+}
+
+.support-outline-green {
+  border-color: #4ade80;
+  color: #4ade80;
+  background: #0d1117;
+}
+
+/* Plans page */
+.plans-card {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #11141b;
+  padding: 20px;
+}
+
+.plans-active-badge {
+  background: #22c55e;
+}
+
+.plans-stat-box {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #0d1117;
+  padding: 14px 16px;
+}
+
+.plans-range-box {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #0d1117;
+  padding: 14px 16px;
+}
+
+.plans-hourly-badge {
+  border-color: #4c1d95;
+  background: #1a1028;
+}
+
+.plans-invest-btn {
+  background: #f88379;
+}
+
+.plans-invest-btn:hover {
+  background: #f97066;
+}
+
+/* Invest modal */
+.font-anta {
+  font-family: 'Anta', sans-serif;
+}
+
+.invest-modal-wrapper {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7e67 0%, #e07a5f 35%, #a162e8 100%);
+  padding: 1px;
+}
+
+.invest-modal {
+  border-radius: 11px;
+  background: #0d0d12;
+  padding: 24px 20px;
+}
+
+.invest-wallet-option {
+  border-color: #2a3441;
+  background: #11141b;
+}
+
+.invest-amount-input {
+  border-color: #2a3441;
+  background: #11141b;
+}
+
+.invest-amount-input::placeholder {
+  color: #6b7280;
+}
+
+.invest-cancel-btn {
+  border-color: #2a3441;
+  background: #11141b;
+}
+
+.invest-now-btn {
+  background: linear-gradient(90deg, #ff7e67 0%, #e07a5f 40%, #a162e8 100%);
+}
+
+.invest-now-btn:hover {
+  opacity: 0.92;
+}
+
+/* Wallet pages — deposit & withdraw */
+.wallet-toggle {
+  border-radius: 12px;
+  border: 1px solid #2a3441;
+  background: #11141b;
+  padding: 4px;
+}
+
+.wallet-toggle-btn {
+  border-radius: 8px;
+  background: transparent;
+}
+
+.wallet-toggle-active {
+  background: linear-gradient(90deg, #ff4ead 0%, #ff7e5f 50%, #a162e8 100%);
+}
+
+.wallet-field,
+.wallet-input {
+  border-color: #2a3441;
+  background: #11141b;
+}
+
+.wallet-input {
+  border-width: 1px;
+  border-style: solid;
+}
+
+.wallet-coin-btn {
+  border-color: #2a3441;
+  background: #0d1117;
+}
+
+.wallet-coin-btn:hover {
+  border-color: #3d4f63;
+}
+
+.wallet-coin-btn-active {
+  border-color: rgba(255, 78, 173, 0.55);
+  background: rgba(255, 78, 173, 0.08);
+}
+
+.wallet-dropdown-wrapper {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff4ead 0%, #ff7e5f 40%, #a162e8 100%);
+  padding: 1px;
+}
+
+.wallet-dropdown-panel {
+  border-radius: 11px;
+  background: #0d0d12;
+  padding: 8px;
+}
+
+.wallet-dropdown-item {
+  border: 1px solid #2a3441;
+  border-radius: 10px;
+  background: #11141b;
+  padding: 12px 14px;
+  transition: border-color 0.15s ease;
+}
+
+.wallet-dropdown-item:hover {
+  border-color: #3d4f63;
+}
+
+.wallet-submit-btn {
+  background: linear-gradient(90deg, #ff4ead 0%, #ff7e5f 50%, #a162e8 100%);
+}
+
+.wallet-submit-btn:hover {
+  opacity: 0.92;
+}
+
+.wallet-recent-tx {
+  width: 100%;
+}
+
+.wallet-tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wallet-tx-item {
+  display: flex;
+  width: 100%;
+  min-width: 720px;
+  align-items: center;
+  gap: 24px;
+  padding: 4px 0;
+}
+
+.wallet-tx-icon-box {
+  border: 1px solid #2a3441;
+  background: #0d1117;
+}
+
+.wallet-tx-amount {
+  min-width: 180px;
+}
+
+.wallet-tx-detail {
+  white-space: nowrap;
+}
+
+.wallet-tx-address {
+  min-width: 280px;
+}
+
+.wallet-tx-txid {
+  min-width: 220px;
+}
+
+.wallet-tx-status {
+  margin-left: auto;
+  min-width: 72px;
+  text-align: right;
+}
+
+.wallet-tx-pending {
+  color: #4fd1ed;
+}
+
+.wallet-tx-approved {
+  color: #4ade80;
+}
+
+.deposit-address-box {
+  border-color: #2a3441;
+  background: #11141b;
+}
+
+/* My Investments page */
+.my-investments-page {
+  background: #0b0d13;
+}
+
+.browse-plans-btn {
+  background: linear-gradient(90deg, #ff7e5f 0%, #e07a5f 35%, #a162e8 100%);
+  box-shadow: 0 0 30px rgba(224, 122, 95, 0.2);
+}
+
+.browse-plans-btn:hover {
+  opacity: 0.92;
+}
+
+.my-investments-page-box {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  background: #0d1117;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.15);
+}
+
+/* Security page */
+.security-card {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #11141b;
+  padding: 20px;
+}
+
+.security-icon-box {
+  display: flex;
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #2a3441;
+  background: #0d1117;
+}
+
+.security-icon-box-purple {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.security-icon-box-blue {
+  border-color: rgba(79, 209, 237, 0.45);
+  background: rgba(79, 209, 237, 0.12);
+}
+
+.security-email-row {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #0d1117;
+  padding: 14px 16px;
+}
+
+.security-info-box {
+  border: 1px solid #2a3441;
+  border-radius: 12px;
+  background: #0d1117;
+  padding: 14px 16px;
+}
+
+.security-disabled-badge {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.security-enable-btn {
+  background: #f88379;
+}
+
+.security-enable-btn:hover {
+  background: #f97066;
+}
+
+/* Menu / Account page */
+.menu-page {
+  background: #0a0c12;
+}
+
+.menu-page-glow {
+  background: radial-gradient(
+    circle at 85% 50%,
+    rgba(30, 80, 140, 0.18) 0%,
+    rgba(20, 50, 100, 0.08) 35%,
+    transparent 65%
+  );
+}
+
+.menu-deposit-btn {
+  background: linear-gradient(90deg, #ff7e79 0%, #f06b6b 100%);
+}
