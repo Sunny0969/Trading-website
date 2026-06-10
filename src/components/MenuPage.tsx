@@ -47,7 +47,12 @@ const menuSections: MenuSection[] = [
     items: [
       { label: 'Make A Deposit', icon: ArrowDownToLine, color: 'red', path: '/deposit' },
       { label: 'Make A Withdraw', icon: ArrowUpFromLine, color: 'cyan', path: '/withdraw' },
-      { label: 'Transaction Logs', icon: FileText, color: 'green' },
+      {
+        label: 'Transaction Logs',
+        icon: FileText,
+        color: 'green',
+        path: '/transactions',
+      },
     ],
   },
   {

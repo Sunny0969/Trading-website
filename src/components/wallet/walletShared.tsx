@@ -39,26 +39,75 @@ export const networkOptions: {
   { id: 'xlm', ticker: 'XLM', name: 'Stellar Network' },
 ]
 
-export const recentTransactions = [
+export type TxStatus = 'Pending' | 'Approved' | 'Rejected' | 'Deposited'
+
+type BaseTransaction = {
+  coin: CoinId
+  amount: string
+  type: string
+  date: string
+  txId: string
+  status: TxStatus
+}
+
+export type StandardTransaction = BaseTransaction & {
+  kind: 'standard'
+  network: string
+  address: string
+}
+
+export type TransferTransaction = BaseTransaction & {
+  kind: 'transfer'
+  senderId: string
+  receiverId: string
+}
+
+export type WalletTransaction = StandardTransaction | TransferTransaction
+
+export const recentTransactions: WalletTransaction[] = [
   {
-    coin: 'usdt' as const,
+    kind: 'standard',
+    coin: 'usdt',
     amount: '848.40 USDT',
     type: 'Deposit',
     date: '2025-01-22 20:18',
     network: 'TRX',
-    address: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuW9',
+    address: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuW9Pmk',
     txId: 'a1b2c3d4e5f6789012345678901234567890abcd',
-    status: 'Pending' as const,
+    status: 'Pending',
   },
   {
-    coin: 'usdc' as const,
+    kind: 'standard',
+    coin: 'usdc',
     amount: '848.40 USDC',
     type: 'Profit Withdrawal',
     date: '2025-01-22 20:18',
     network: 'TRX',
-    address: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuW9',
+    address: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuW9Pmk',
     txId: 'f9e8d7c6b5a4321098765432109876543210fedc',
-    status: 'Approved' as const,
+    status: 'Approved',
+  },
+  {
+    kind: 'standard',
+    coin: 'btc',
+    amount: '0.01240 BTC',
+    type: 'Bonus Withdrawal',
+    date: '2025-01-21 14:32',
+    network: 'BTC',
+    address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+    txId: 'b2c3d4e5f6789012345678901234567890abcdef12',
+    status: 'Rejected',
+  },
+  {
+    kind: 'transfer',
+    coin: 'sol',
+    amount: '120.00 SOL',
+    type: 'Amount Transfer',
+    date: '2025-01-20 09:15',
+    senderId: 'USR-10482',
+    receiverId: 'USR-20931',
+    txId: 'c3d4e5f6789012345678901234567890abcdef1234',
+    status: 'Deposited',
   },
 ]
 
@@ -287,6 +336,13 @@ export function CoinQuickSelect({
   )
 }
 
+const statusClassMap: Record<TxStatus, string> = {
+  Pending: 'wallet-tx-pending',
+  Approved: 'wallet-tx-approved',
+  Rejected: 'wallet-tx-rejected',
+  Deposited: 'wallet-tx-deposited',
+}
+
 export function RecentTransactions() {
   return (
     <section className="wallet-recent-tx">
@@ -315,20 +371,33 @@ export function RecentTransactions() {
               <p className="wallet-tx-detail shrink-0 text-xs text-[#6b7280]">
                 Date {tx.date}
               </p>
-              <p className="wallet-tx-detail shrink-0 text-xs text-[#6b7280]">
-                Network {tx.network}
-              </p>
-              <p className="wallet-tx-detail wallet-tx-address shrink-0 text-xs text-[#6b7280]">
-                Address {tx.address}
-              </p>
+
+              {tx.kind === 'standard' ? (
+                <>
+                  <p className="wallet-tx-detail shrink-0 text-xs text-[#6b7280]">
+                    Network {tx.network}
+                  </p>
+                  <p className="wallet-tx-detail wallet-tx-address shrink-0 text-xs text-[#6b7280]">
+                    Address {tx.address}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="wallet-tx-detail shrink-0 text-xs text-[#6b7280]">
+                    Sender ID {tx.senderId}
+                  </p>
+                  <p className="wallet-tx-detail shrink-0 text-xs text-[#6b7280]">
+                    Receiver ID {tx.receiverId}
+                  </p>
+                </>
+              )}
+
               <p className="wallet-tx-detail wallet-tx-txid shrink-0 text-xs text-[#6b7280]">
                 TxID {tx.txId}
               </p>
 
               <span
-                className={`wallet-tx-status shrink-0 text-sm font-semibold ${
-                  tx.status === 'Pending' ? 'wallet-tx-pending' : 'wallet-tx-approved'
-                }`}
+                className={`wallet-tx-status shrink-0 text-sm font-semibold ${statusClassMap[tx.status]}`}
               >
                 {tx.status}
               </span>

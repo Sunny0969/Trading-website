@@ -24,9 +24,9 @@ export default function WithdrawPage() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1920px] px-5 py-5 sm:px-8 md:px-12 lg:px-16">
         <Link
-          to="/menu"
+          to="/wallet"
           className="mb-5 flex h-9 w-9 items-center justify-center text-white transition-opacity hover:opacity-80"
-          aria-label="Go back to menu"
+          aria-label="Go back to wallet"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={2} />
         </Link>

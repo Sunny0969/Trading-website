@@ -15,7 +15,7 @@ type BottomNavProps = {
 
 const navItems: { id: NavItem; label: string; icon: typeof Home; path: string }[] = [
   { id: 'home', label: 'Home', icon: Home, path: '/dashboard' },
-  { id: 'wallet', label: 'Wallet', icon: Wallet, path: '/deposit' },
+  { id: 'wallet', label: 'Wallet', icon: Wallet, path: '/wallet' },
   { id: 'invest', label: 'Invest', icon: BarChart3, path: '/my-investments' },
   { id: 'support', label: 'Support', icon: Headphones, path: '/support' },
   { id: 'menu', label: 'Menu', icon: Menu, path: '/menu' },

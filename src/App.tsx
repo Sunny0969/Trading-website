@@ -11,7 +11,11 @@ import ReferralsPage from './components/ReferralsPage'
 import RegisterPage from './components/RegisterPage'
 import SecurityPage from './components/SecurityPage'
 import SupportPage from './components/SupportPage'
+import TransactionsPage from './components/TransactionsPage'
 import DepositPage from './components/DepositPage'
+import PrivacyPolicyPage from './components/PrivacyPolicyPage'
+import TermsAndConditionsPage from './components/TermsAndConditionsPage'
+import WalletPage from './components/WalletPage'
 import WithdrawPage from './components/WithdrawPage'
 
 function App() {
@@ -29,8 +33,12 @@ function App() {
       <Route path="/support" element={<SupportPage />} />
       <Route path="/security" element={<SecurityPage />} />
       <Route path="/menu" element={<MenuPage />} />
+      <Route path="/wallet" element={<WalletPage />} />
+      <Route path="/transactions" element={<TransactionsPage />} />
       <Route path="/deposit" element={<DepositPage />} />
       <Route path="/withdraw" element={<WithdrawPage />} />
+      <Route path="/terms" element={<TermsAndConditionsPage />} />
+      <Route path="/privacy" element={<PrivacyPolicyPage />} />
     </Routes>
   )
 }

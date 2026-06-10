@@ -85,7 +85,7 @@ function SparkleCluster({ side = 'left' }: { side?: 'left' | 'right' }) {
 const quickAccessItems = [
   { label: 'Investments', icon: TrendingUp, path: '/plans' },
   { label: 'Referrals', icon: Users, path: '/referrals' },
-  { label: 'Transactions', icon: Receipt, path: '/dashboard' },
+  { label: 'Transactions', icon: Receipt, path: '/transactions' },
   { label: 'Levels', icon: ChevronsUp, path: '/investments' },
 ]
 
